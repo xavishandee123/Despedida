@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
     <style>
+        /* Reset global para evitar desplazamientos no deseados */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -38,9 +39,10 @@
             z-index: 0;
             pointer-events: none;
             display: block;
+            background: #000000;
         }
 
-        /* Capa de figuras flotantes sutiles de despedida */
+        /* Capa de corazones y figuras flotantes sutiles en todas las pantallas */
         #floating-farewell-layer {
             position: fixed;
             inset: 0;
@@ -68,14 +70,14 @@
                 opacity: 0;
             }
             14% {
-                opacity: var(--max-opacity, 0.24);
+                opacity: var(--max-opacity, 0.28);
             }
             50% {
                 transform: translate3d(var(--drift-x, 12px), -55vh, 0) rotate(var(--mid-rot, 6deg)) scale(var(--item-scale, 1));
-                opacity: var(--max-opacity, 0.24);
+                opacity: var(--max-opacity, 0.28);
             }
             88% {
-                opacity: calc(var(--max-opacity, 0.24) * 0.7);
+                opacity: calc(var(--max-opacity, 0.28) * 0.7);
             }
             100% {
                 transform: translate3d(calc(var(--drift-x, 12px) * -0.45), -112vh, 0) rotate(var(--end-rot, -4deg)) scale(var(--item-scale, 1));
@@ -110,12 +112,12 @@
             font-family: 'Playfair Display', Georgia, serif;
         }
 
-        /* Tipografía ligada / caligráfica para la última pantalla */
+        /* Tipografía ligada / caligráfica */
         .font-script-linked {
             font-family: 'Dancing Script', cursive;
         }
 
-        /* Cursor parpadeante tipo computadora / celular */
+        /* Cursor parpadeante */
         .typing-cursor {
             display: inline-block;
             width: 2.5px;
@@ -169,7 +171,6 @@
             box-shadow: 0 10px 24px rgba(244, 114, 182, 0.22);
         }
 
-        /* Solapa triangular superior del sobre */
         .envelope-flap {
             position: absolute;
             top: 0;
@@ -182,7 +183,6 @@
             pointer-events: none;
         }
 
-        /* Líneas laterales internas del sobre */
         .envelope-folds {
             position: absolute;
             inset: 0;
@@ -192,7 +192,6 @@
             pointer-events: none;
         }
 
-        /* Sello central del sobre */
         .envelope-seal {
             position: relative;
             z-index: 2;
@@ -207,7 +206,7 @@
             margin: 0 auto;
         }
 
-        /* Corazones interactivos con forma real de corazón (sin caja cuadrada) */
+        /* Corazones interactivos con forma real de corazón */
         .heart-shape-btn {
             position: relative;
             background: transparent;
@@ -244,7 +243,6 @@
             filter: drop-shadow(0 12px 30px rgba(244, 114, 182, 0.6));
         }
 
-        /* Aparición suave de las palabras al abrir un corazón */
         @keyframes heartTextReveal {
             0% {
                 opacity: 0;
@@ -262,33 +260,22 @@
             animation: heartTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Corazón final con imagen.jpg ocupando todo el corazón */
+        /* Corazón final con imagen.jpg ocupando todo el corazón sin recortarse */
         .final-photo-heart-wrapper {
             position: relative;
-            width: clamp(210px, 58vw, 260px);
-            aspect-ratio: 1 / 0.92;
+            width: clamp(230px, 68vw, 290px);
+            aspect-ratio: 240 / 215;
             margin: 0 auto;
             filter: drop-shadow(0 12px 30px rgba(244, 114, 182, 0.52));
         }
 
-        .final-photo-heart-mask {
-            width: 100%;
-            height: 100%;
-            clip-path: path("M 130 228 C 130 228 15 151 15 69 C 15 30 45 7 81 7 C 104 7 121 18 130 35 C 139 18 156 7 179 7 C 215 7 245 30 245 69 C 245 151 130 228 130 228 Z");
-            transform-origin: center center;
-            background: linear-gradient(160deg, rgba(244, 114, 182, 0.25), rgba(15, 23, 42, 0.9));
-            overflow: hidden;
-        }
-
-        .final-photo-heart-mask img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
+        .final-photo-heart-svg {
             display: block;
+            width: 100%;
+            height: 100%;
         }
 
-        /* Barra de ondas tipo nota de voz de WhatsApp */
+        /* Ondas tipo nota de voz de WhatsApp */
         .wa-wave-bar {
             flex: 1;
             min-width: 3px;
@@ -304,29 +291,37 @@
 
         /* Botón inicial de corazón pulsante */
         .start-heart-btn {
-            background: radial-gradient(circle at 35% 30%, #fbcfe8, #ec4899 55%, #be185d 100%);
-            box-shadow: 0 0 34px rgba(244, 114, 182, 0.65), 0 10px 28px rgba(0, 0, 0, 0.75);
+            background: radial-gradient(circle at 32% 28%, #ffe4f1, #f472b6 36%, #db2777 72%, #831843 100%);
+            box-shadow: 0 0 42px rgba(244, 114, 182, 0.72), 0 0 75px rgba(219, 39, 119, 0.35), 0 12px 30px rgba(0, 0, 0, 0.8);
             animation: pulseHeartBtn 2s ease-in-out infinite;
+        }
+
+        .start-heart-icon-svg {
+            width: 34px;
+            height: 31px;
+            fill: #ffffff;
+            stroke: #ffffff;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
         }
 
         @keyframes pulseHeartBtn {
             0%, 100% {
                 transform: scale(1);
-                box-shadow: 0 0 30px rgba(244, 114, 182, 0.55), 0 10px 28px rgba(0, 0, 0, 0.75);
+                box-shadow: 0 0 34px rgba(244, 114, 182, 0.6), 0 0 64px rgba(219, 39, 119, 0.28), 0 10px 28px rgba(0, 0, 0, 0.75);
             }
             50% {
-                transform: scale(1.06);
-                box-shadow: 0 0 44px rgba(244, 114, 182, 0.85), 0 12px 32px rgba(0, 0, 0, 0.8);
+                transform: scale(1.07);
+                box-shadow: 0 0 50px rgba(244, 114, 182, 0.9), 0 0 88px rgba(236, 72, 153, 0.42), 0 14px 34px rgba(0, 0, 0, 0.85);
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Fondo negro puro con partículas luminosas flotantes -->
+    <!-- Fondo negro puro con partículas luminosas y corazones flotantes en todas las pantallas -->
     <canvas id="bg-particles"></canvas>
-    <!-- Figuras flotantes sutiles de despedida -->
     <div id="floating-farewell-layer" aria-hidden="true"></div>
+
     <!-- Playlist secuencial de música de fondo y audio de nota de voz estilo WhatsApp -->
     <script id="musica-folder-manifest" type="application/json">
         {
@@ -339,6 +334,8 @@
                 "Axel_ Kaay - Mi Corazón Es Tuyo (Cover Audio)(MP3_320K).mp3"
             ],
             "voiceNoteCandidates": [
+                "16-12-2026 19.51.m4a",
+                "16-12-2026%2019.51.m4a",
                 "nota_voz.mp3",
                 "nota_voz.m4a",
                 "nota_voz.ogg",
@@ -350,6 +347,21 @@
     </script>
     <audio id="bg-music-audio" src="Morat_ DANNA - Idiota(MP3_320K).mp3" preload="auto"></audio>
     <audio id="whatsapp-voice-audio" preload="metadata"></audio>
+
+    <!-- Botón superior izquierdo de pantalla completa (solo visible cuando NO está en pantalla completa) -->
+    <div id="fullscreen-top-control" class="hidden fixed top-4 left-4 z-40">
+        <button
+            id="btn-enter-fullscreen"
+            type="button"
+            onclick="enterFullscreenMode()"
+            aria-label="Activar pantalla completa"
+            title="Pantalla completa"
+            class="touch-btn px-3 py-2 rounded-full bg-neutral-950/85 hover:bg-pink-500/20 active:scale-95 border border-pink-400/45 text-pink-100 text-xs font-medium backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.65)] flex items-center gap-1.5 transition-all"
+        >
+            <i data-lucide="maximize" class="w-3.5 h-3.5 text-pink-300"></i>
+            <span>Pantalla completa</span>
+        </button>
+    </div>
 
     <!-- Controles superiores derechos de música (visibles solo después de la primera pantalla) -->
     <div id="music-top-controls" class="hidden fixed top-4 right-4 z-40 flex items-center gap-2">
@@ -378,40 +390,39 @@
     </div>
 
     <!-- =========================================================
-         PÁGINA 1: PORTADA INICIAL (BOTÓN DEL CORAZÓN + TÍTULO TRAS PULSAR)
+         PÁGINA 1: PORTADA INICIAL LIMPIA SOBRE FONDO OSCURO
          ========================================================= -->
     <section id="page-1" class="page-layer page-visible flex flex-col items-center justify-center px-6 text-center">
-        <div class="max-w-md w-full flex flex-col items-center space-y-7">
-            <!-- Título principal grande y elegante (aparece después de presionar el botón) -->
+        <div class="max-w-md w-full flex flex-col items-center space-y-8">
             <div id="intro-reveal-header" class="hidden opacity-0 translate-y-3 transition-all duration-500 space-y-3">
-                <h1 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_24px_rgba(244,114,182,0.45)]" style="font-size: clamp(2.75rem, 11vw, 4.2rem);">
+                <h1 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-100 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_26px_rgba(244,114,182,0.55)]" style="font-size: clamp(2.75rem, 11vw, 4.2rem);">
                     Para Jiromy ❤️
                 </h1>
 
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-pink-400/30 backdrop-blur-md">
-                    <span class="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse"></span>
-                    <span class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-pink-200">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-300/35 backdrop-blur-md shadow-[0_0_16px_rgba(244,114,182,0.2)]">
+                    <span class="w-2 h-2 rounded-full bg-pink-300 animate-pulse shadow-[0_0_8px_rgba(249,168,212,0.9)]"></span>
+                    <span class="text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-pink-100">
                         De parte de Xavi
                     </span>
                 </div>
             </div>
 
-            <!-- Indicación para iniciar con el botón del corazón -->
-            <p class="font-script-linked text-xl sm:text-2xl text-pink-100/90 leading-snug max-w-xs">
+            <p class="font-script-linked text-2xl sm:text-[26px] text-pink-50/95 leading-snug max-w-xs drop-shadow-[0_2px_12px_rgba(244,114,182,0.25)]">
                 Para empezar con esta despedida, presiona el botón del corazón 😘
             </p>
 
-            <!-- Botón principal de corazón que activa pantalla completa e inicia -->
             <div class="pt-1 w-full flex flex-col items-center">
                 <button
                     id="btn-start"
                     type="button"
                     onclick="handleStart()"
                     aria-label="Empezar despedida en pantalla completa"
-                    class="start-heart-btn touch-btn w-24 h-24 rounded-full border-2 border-pink-200/70 active:scale-95 text-white flex flex-col items-center justify-center gap-1 transition-all"
+                    class="start-heart-btn touch-btn w-24 h-24 rounded-full border-2 border-pink-200/80 active:scale-95 text-white flex flex-col items-center justify-center gap-0.5 transition-all"
                 >
-                    <i data-lucide="heart" class="w-9 h-9 fill-white text-white drop-shadow"></i>
-                    <span class="text-[11px] font-semibold tracking-wider uppercase text-white">Iniciar</span>
+                    <svg viewBox="0 0 24 24" class="start-heart-icon-svg" aria-hidden="true">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="text-[10px] font-bold tracking-wider uppercase text-white leading-none">INICIAR</span>
                 </button>
             </div>
         </div>
@@ -423,6 +434,12 @@
     <section id="page-2" class="page-layer page-hidden flex flex-col px-5 pt-14 pb-12">
         <div id="page-2-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center letter-scroll py-2 space-y-6">
             <article class="rounded-3xl bg-white/[0.04] border border-pink-400/25 p-5 sm:p-7 backdrop-blur-md shadow-[0_0_32px_rgba(244,114,182,0.14)] space-y-6">
+                <div class="text-center border-b border-pink-400/25 pb-3.5">
+                    <h2 class="font-script-linked font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-100 via-pink-400 to-rose-300 tracking-[0.14em] uppercase drop-shadow-[0_0_20px_rgba(244,114,182,0.65)]" style="font-size: clamp(2.1rem, 9.2vw, 2.85rem);">
+                        DE XAVI:
+                    </h2>
+                </div>
+
                 <div class="text-[15px] sm:text-[16px] leading-[1.85] text-slate-100 font-normal whitespace-pre-line">
                     <span id="typed-body"></span><span id="cursor-body" class="typing-cursor"></span>
                 </div>
@@ -448,11 +465,10 @@
     </section>
 
     <!-- =========================================================
-         PÁGINA 3: 20 CARTAS INTERACTIVAS DE AMOR + MENSAJE FINAL
+         PÁGINA 3: 15 CARTAS INTERACTIVAS DE AMOR + MENSAJE FINAL
          ========================================================= -->
     <section id="page-3" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-24">
         <div id="videos-scroll-container" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-5">
-            <!-- Vista de cuadrícula con las 20 cartas -->
             <div id="letters-grid-view" class="space-y-5 pb-6">
                 <div class="text-center space-y-1.5 pt-1">
                     <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_20px_rgba(244,114,182,0.4)]" style="font-size: clamp(2rem, 8.5vw, 2.75rem);">
@@ -463,17 +479,14 @@
                     </p>
                 </div>
 
-                <!-- Cuadrícula de 20 cartas -->
                 <div id="letters-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
 
-                <!-- Mensaje debajo de las 20 cartas con mayor brillo y presencia -->
                 <div class="rounded-2xl bg-gradient-to-b from-pink-500/[0.12] via-white/[0.06] to-rose-500/[0.10] border border-pink-400/45 p-5 sm:p-6 backdrop-blur-md shadow-[0_0_28px_rgba(244,114,182,0.18)]">
                     <p class="font-serif-final italic text-[16px] sm:text-[17.5px] leading-[1.82] text-pink-50 font-semibold text-center drop-shadow-[0_2px_10px_rgba(244,114,182,0.32)]">
                         De tantos momentos, tantas risas y tantos recuerdos, hoy solo me quedan estos pequeños fragmentos. No sé si algún día volveremos a coincidir, pero si algo tengo claro es que, durante un tiempo, fuiste una de las partes más bonitas de mi vida. Gracias por haber sido parte de mi historia. ❤️‍🩹
                     </p>
                 </div>
 
-                <!-- Botón Siguiente hacia la página 4 -->
                 <div class="pt-1 flex justify-center">
                     <button
                         type="button"
@@ -486,7 +499,6 @@
                 </div>
             </div>
 
-            <!-- Vista interior al abrir una carta -->
             <div id="letter-detail-view" class="hidden space-y-4 pb-6">
                 <div class="flex items-center justify-between">
                     <button
@@ -498,7 +510,6 @@
                         <span>Salir de la carta</span>
                     </button>
                 </div>
-                <!-- Palabras de la carta con letra grande y mayor contraste -->
                 <div class="rounded-2xl bg-gradient-to-b from-pink-500/[0.14] via-white/[0.06] to-rose-500/[0.10] border border-pink-400/45 p-6 sm:p-8 space-y-4 backdrop-blur-md shadow-[0_0_30px_rgba(244,114,182,0.2)]">
                     <div class="flex items-center justify-center gap-2 text-pink-300 text-xs font-semibold tracking-[0.2em] uppercase">
                         <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400"></i>
@@ -516,7 +527,6 @@
          ========================================================= -->
     <section id="page-4" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-20">
         <div id="seven-videos-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-6">
-            <!-- Título de la sección de 7 RECUERDOS -->
             <div class="text-center space-y-2 pt-2">
                 <p class="text-xs uppercase tracking-[0.22em] text-pink-300/90 font-semibold">
                     7 RECUERDOS 💞
@@ -526,7 +536,6 @@
                 </h2>
             </div>
 
-            <!-- Texto sobre los siete instantes y huellas que quedaron guardados -->
             <div class="rounded-2xl bg-white/[0.04] border border-pink-400/25 p-5 sm:p-6 backdrop-blur-md">
                 <p class="text-[14.5px] sm:text-[15.5px] leading-[1.82] text-slate-100 font-normal whitespace-pre-line">Entre tantos días compartidos y caminos que hoy siguen rumbos distintos, hay 7 RECUERDOS que quedaron grabados en lo más profundo de mi corazón ❤️‍🩹. No son simples instantes pasajeros, sino momentos llenos de vida, ternura y verdad que marcaron una etapa que jamás podré mirar con indiferencia.
 
@@ -537,7 +546,6 @@ No guardo estos 7 RECUERDOS para aferrarme a lo que ya no puede ser, sino para h
 Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, pero hoy estos 7 RECUERDOS y pedacitos de tu esencia siguen ocupando un lugar sagrado y lleno de gratitud dentro de mí ♾️.</p>
             </div>
 
-            <!-- Contenedor dinámico para los 7 RECUERDOS y sus 7 vídeos (video1.mp4 a video7.mp4) -->
             <div class="space-y-3">
                 <p class="text-xs uppercase tracking-[0.18em] text-pink-300/85 font-medium text-center">
                     7 RECUERDOS 💕
@@ -545,7 +553,6 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
                 <div id="seven-memories-list" class="space-y-4"></div>
             </div>
 
-            <!-- Botón Siguiente al final -->
             <div class="pt-2 pb-6 flex justify-center">
                 <button
                     type="button"
@@ -564,7 +571,6 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
          ========================================================= -->
     <section id="page-5" class="page-layer page-hidden flex flex-col px-5 pt-16 pb-10">
         <div id="all-languages-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2 space-y-5">
-            <!-- Vista de cuadrícula de los 9 corazones + corazón grande final -->
             <div id="hearts-grid-view" class="space-y-5 pb-6">
                 <div class="text-center space-y-1.5 pt-2">
                     <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 leading-snug" style="font-size: clamp(1.75rem, 7.5vw, 2.4rem); text-shadow: 0 0 24px rgba(244, 114, 182, 0.3);">
@@ -575,13 +581,9 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
                     </p>
                 </div>
 
-                <!-- 9 corazones con forma real de corazón numerados del 1 al 9 -->
                 <div id="hearts-list" class="grid grid-cols-3 gap-y-4 gap-x-2 justify-items-center pt-1"></div>
-
-                <!-- Último corazón más grande con forma real de corazón: Todo lo que sentí por ti -->
                 <div id="big-heart-container" class="pt-2 flex justify-center"></div>
 
-                <!-- Botón Siguiente hacia la pantalla de la carta final -->
                 <div class="pt-2 flex justify-center">
                     <button
                         type="button"
@@ -594,7 +596,6 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
                 </div>
             </div>
 
-            <!-- Vista interior al tocar un corazón -->
             <div id="heart-detail-view" class="hidden space-y-6 pb-8">
                 <div class="flex items-center justify-start">
                     <button
@@ -626,29 +627,27 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
     <section id="page-6" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-16 pb-10">
         <div id="farewell-letter-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col letter-scroll py-2">
             <article class="rounded-3xl bg-gradient-to-b from-pink-500/[0.12] via-neutral-950/90 to-rose-500/[0.10] border border-pink-400/40 p-5 sm:p-7 backdrop-blur-md shadow-[0_0_36px_rgba(244,114,182,0.2)] space-y-5">
-                <!-- Encabezado de la carta grande -->
                 <div class="text-center space-y-2 border-b border-pink-400/20 pb-4">
                     <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pink-500/15 border border-pink-400/35 text-pink-300 shadow-[0_0_16px_rgba(244,114,182,0.3)]">
-                        <i data-lucide="heart" class="w-5 h-5 fill-pink-400 text-pink-300"></i>
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-pink-400 text-pink-200 drop-shadow-[0_0_8px_rgba(244,114,182,0.85)]" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
                     </div>
                     <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 leading-snug drop-shadow-[0_2px_12px_rgba(244,114,182,0.35)]" style="font-size: clamp(1.35rem, 6vw, 1.85rem);">
                         MI ÚLTIMA DESPEDIDA, JIROMY ❣️
                     </h2>
                 </div>
 
-                <!-- Cuerpo de la carta escribiéndose letra por letra -->
                 <div class="text-[15px] sm:text-[16px] leading-[1.85] text-slate-100 font-normal whitespace-pre-line">
                     <span id="typed-farewell-body"></span><span id="cursor-farewell-body" class="typing-cursor"></span>
                 </div>
 
-                <!-- Cierre destacado al final -->
                 <div id="farewell-closing-wrapper" class="hidden pt-4 border-t border-pink-400/25 text-center space-y-2">
                     <p class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-300 leading-relaxed whitespace-pre-line drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)]" style="font-size: clamp(1.15rem, 5vw, 1.45rem);">
                         <span id="typed-farewell-closing"></span><span id="cursor-farewell-closing" class="typing-cursor"></span>
                     </p>
                 </div>
 
-                <!-- Botón Siguiente hacia la pantalla de partículas -->
                 <div id="farewell-next-wrapper" class="hidden pt-4">
                     <button
                         type="button"
@@ -669,12 +668,10 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
     <section id="page-7" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-14 pb-8">
         <div class="w-full max-w-md mx-auto flex-1 flex flex-col justify-between py-1 space-y-3">
             <div class="flex-1 flex flex-col items-center justify-center space-y-3 text-center min-h-0">
-                <!-- Canvas de partículas luminosas del corazón animado -->
                 <div id="final-heart-stage" class="w-full flex items-center justify-center relative" style="min-height: 320px;">
                     <canvas id="final-heart-canvas" width="340" height="330" class="block mx-auto"></canvas>
                 </div>
 
-                <!-- Mensaje final en letra ligada escribiéndose debajo del corazón de partículas -->
                 <div class="px-2 min-h-[4.8rem] flex items-center justify-center">
                     <p class="font-script-linked text-[24px] sm:text-[28px] leading-[1.42] text-pink-100 font-semibold drop-shadow-[0_2px_14px_rgba(244,114,182,0.45)]">
                         <span id="typed-last-page-closing"></span><span id="cursor-last-page-closing" class="typing-cursor"></span>
@@ -682,7 +679,6 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
                 </div>
             </div>
 
-            <!-- Botón Siguiente hacia la pantalla adicional ADIOS JIROMY -->
             <div class="pt-1 pb-1">
                 <button
                     type="button"
@@ -702,7 +698,6 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
     <section id="page-8" class="page-layer page-hidden flex flex-col px-4 sm:px-5 pt-16 pb-8">
         <div id="final-page-scroll" class="w-full max-w-md mx-auto flex-1 flex flex-col justify-between letter-scroll py-2 space-y-6">
             <div class="flex-1 flex flex-col items-center justify-center space-y-6 text-center">
-                <!-- Título ADIOS JIROMY -->
                 <div class="space-y-2">
                     <h2 class="font-serif-final italic font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-pink-400 to-rose-400 tracking-wide leading-tight drop-shadow-[0_0_24px_rgba(244,114,182,0.5)]" style="font-size: clamp(2.1rem, 9vw, 3rem);">
                         ADIOS JIROMY
@@ -712,16 +707,38 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
                     </p>
                 </div>
 
-                <!-- Corazón con imagen.jpg ocupando todo el corazón -->
                 <div class="final-photo-heart-wrapper">
-                    <div class="final-photo-heart-mask">
-                        <img
-                            id="final-heart-photo"
-                            src="imagen.jpg"
-                            alt="Recuerdo de Jiromy y Xavi"
-                            onerror="this.onerror=null; this.src='./imagen.jpg';"
+                    <svg viewBox="0 0 240 215" class="final-photo-heart-svg" role="img" aria-label="Recuerdo de Jiromy y Xavi">
+                        <defs>
+                            <clipPath id="final-heart-clip">
+                                <path d="M120 202 C120 202 16 135 16 64 C16 30 42 8 74 8 C94 8 110 18 120 34 C130 18 146 8 166 8 C198 8 224 30 224 64 C224 135 120 202 120 202 Z" />
+                            </clipPath>
+                            <linearGradient id="finalHeartBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fbcfe8" />
+                                <stop offset="50%" stop-color="#f472b6" />
+                                <stop offset="100%" stop-color="#be185d" />
+                            </linearGradient>
+                        </defs>
+                        <g clip-path="url(#final-heart-clip)">
+                            <rect x="0" y="0" width="240" height="215" fill="#18181b" />
+                            <image
+                                id="final-heart-photo"
+                                href="imagen.jpg"
+                                x="0"
+                                y="0"
+                                width="240"
+                                height="215"
+                                preserveAspectRatio="xMidYMid slice"
+                                onerror="this.setAttribute('href', 'https://placehold.co/480x430/1f0614/f9a8d4?text=Jiromy+%26+Xavi');"
+                            />
+                        </g>
+                        <path
+                            d="M120 202 C120 202 16 135 16 64 C16 30 42 8 74 8 C94 8 110 18 120 34 C130 18 146 8 166 8 C198 8 224 30 224 64 C224 135 120 202 120 202 Z"
+                            fill="none"
+                            stroke="url(#finalHeartBorderGrad)"
+                            stroke-width="3"
                         />
-                    </div>
+                    </svg>
                 </div>
 
                 <!-- Reproductor de nota de voz estilo WhatsApp justo debajo del corazón -->
@@ -759,26 +776,12 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
 
                     <div class="flex items-center justify-between gap-2 pt-0.5">
                         <p id="voice-status-note" class="text-[11px] text-pink-200/70 truncate">
-                            Listo para escuchar tu mensaje de voz
+                            16-12-2026 19.51.m4a (GitHub)
                         </p>
-                        <label
-                            for="voice-file-picker"
-                            class="touch-btn text-[10px] text-pink-300 hover:text-pink-100 underline cursor-pointer shrink-0"
-                        >
-                            Elegir archivo
-                        </label>
-                        <input
-                            id="voice-file-picker"
-                            type="file"
-                            accept="audio/*"
-                            onchange="handleVoiceFileSelected(event)"
-                            class="hidden"
-                        />
                     </div>
                 </div>
             </div>
 
-            <!-- Único botón de salida que desbloquea, sale de pantalla completa y vuelve al inicio -->
             <div class="pt-1 pb-1">
                 <button
                     id="btn-finish-exit"
@@ -797,12 +800,10 @@ Quizás con el paso de los días el corazón aprenda a llevarlo con más calma, 
     <div id="toast-notification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-neutral-900/95 border border-pink-400/40 text-pink-100 text-xs font-medium shadow-xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 text-center max-w-[90vw]"></div>
 
     <script>
-        // =========================================================
-        // 1. DATOS DE LA CARTA PRINCIPAL, 7 RECUERDOS, 20 CARTAS Y CORAZONES
-        // =========================================================
-        const MAIN_LETTER_TEXT = `de xavi:
-
-Hola, Jiromy. Espero que estés muy bien. Sé que tú ya tuviste la oportunidad de despedirte, de decir todo aquello que quizás necesitabas expresar, pero yo todavía no había tenido ese momento. Y aunque quizá estas palabras lleguen un poco tarde, siento que también merezco tener la oportunidad de despedirme, de expresar lo que llevo dentro y cerrar esta etapa a mi manera ❤️.
+        /* =========================================================
+           TEXTOS Y COLECCIONES DE CONTENIDO
+           ========================================================= */
+        const MAIN_LETTER_TEXT = `Hola, Jiromy. Espero que estés muy bien. Sé que tú ya tuviste la oportunidad de despedirte, de decir todo aquello que quizás necesitabas expresar, pero yo todavía no había tenido ese momento. Y aunque quizá estas palabras lleguen un poco tarde, siento que también merezco tener la oportunidad de despedirme, de expresar lo que llevo dentro y cerrar esta etapa a mi manera ❤️.
 
 Por eso, hoy quiero dedicarte estas últimas palabras. No para cambiar nada, ni para pedirte que las cosas sean diferentes, sino simplemente porque hay despedidas que uno necesita dar para poder seguir adelante 🥀.`;
 
@@ -891,7 +892,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
 
         const LAST_PAGE_CLOSING_TEXT = `JIROMY Y XAVI siempre estarán escritos en nuestros corazones ♾️`;
 
-        const TWENTY_LOVE_PHRASES = [
+        const FIFTEEN_LOVE_PHRASES = [
             "Amarte fue lo más bonito y verdadero que le pudo pasar a mi corazón ❤️.",
             "Desde que llegaste a mi vida, entendí lo que significa querer a alguien con toda el alma 💖.",
             "Tu sonrisa siempre tuvo el poder de iluminar hasta mis días más difíciles 😻.",
@@ -906,11 +907,6 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             "Nunca hubo nadie que lograra hacer latir mi corazón como tú lo hiciste 💞.",
             "Llevo conmigo cada abrazo, cada palabra bonita y cada vez que me hiciste feliz 🫂.",
             "Fuiste mi lugar favorito, mi calma y mi motivo más grande para sonreír 💐.",
-            "El cariño que siento por ti nació de lo más puro de mi corazón 💕.",
-            "Gracias por haberme permitido amarte y compartir momentos inolvidables contigo 👩‍❤️‍👨.",
-            "En cada latido mío quedó grabado todo lo bonito que sentí por ti ❣️.",
-            "Siempre voy a desear que la vida te llene de amor y felicidad, porque te lo mereces todo 🌹.",
-            "Haberte amado es algo de lo que jamás me voy a arrepentir ♥️.",
             "Te amo con todo mi corazón, Jiromy, y siempre ocuparás un lugar único en mi vida 💏."
         ];
 
@@ -959,9 +955,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
 
         const TOTAL_PAGES = 8;
 
-        // =========================================================
-        // 2. ESTADO DE NAVEGACIÓN, AUDIO Y ESCRITURA
-        // =========================================================
+        /* =========================================================
+           ESTADO DE NAVEGACIÓN, MULTIMEDIA Y ANIMACIONES
+           ========================================================= */
         let currentPage = 1;
         let typingTimer = null;
         let farewellTypingTimer = null;
@@ -986,6 +982,8 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
         ]);
 
         const VOICE_NOTE_CANDIDATES = Object.freeze([
+            "16-12-2026 19.51.m4a",
+            "16-12-2026%2019.51.m4a",
             "nota_voz.mp3",
             "nota_voz.m4a",
             "nota_voz.ogg",
@@ -994,75 +992,114 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             "voz_jiromy.m4a"
         ]);
 
-        const BG_MUSIC_SRC = BACKGROUND_PLAYLIST[0];
-
         function getTrackCandidateUrls(trackName) {
+            const encoded = encodeURIComponent(trackName);
             return [
                 trackName,
                 `./${trackName}`,
                 `musica/${trackName}`,
-                `./musica/${trackName}`
+                `./musica/${trackName}`,
+                encoded,
+                `./${encoded}`,
+                `musica/${encoded}`,
+                `./musica/${encoded}`
             ];
         }
 
-        // =========================================================
-        // 3. PARTÍCULAS Y FIGURAS FLOTANTES DE FONDO
-        // =========================================================
+        /* =========================================================
+           PARTÍCULAS Y CORAZONES FLOTANTES DEL FONDO GLOBAL
+           ========================================================= */
         function initParticles() {
             const canvas = document.getElementById('bg-particles');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let width = 0;
             let height = 0;
+            let dpr = 1;
             let particles = [];
 
             function resizeCanvas() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = `${width}px`;
+                canvas.style.height = `${height}px`;
             }
 
             function createParticles() {
-                const count = Math.min(75, Math.max(35, Math.floor((width * height) / 14000)));
+                const count = Math.min(200, Math.max(135, Math.floor((width * height) / 4800)));
                 particles = [];
                 for (let i = 0; i < count; i++) {
+                    const isHeart = i % 2 === 0;
                     particles.push({
                         x: Math.random() * width,
                         y: Math.random() * height,
-                        r: Math.random() * 2 + 0.6,
-                        vx: (Math.random() - 0.5) * 0.25,
-                        vy: -(Math.random() * 0.35 + 0.08),
-                        alpha: Math.random() * 0.65 + 0.2,
+                        r: isHeart ? (Math.random() * 11 + 8.5) : (Math.random() * 3.4 + 1.4),
+                        vx: (Math.random() - 0.5) * 0.38,
+                        vy: -(Math.random() * 0.5 + 0.18),
+                        alpha: Math.random() * 0.72 + 0.28,
                         pulse: Math.random() * Math.PI * 2,
-                        pink: Math.random() > 0.3
+                        tone: i % 2 === 0 ? 'rosePink' : 'magentaGlow',
+                        isHeart
                     });
                 }
             }
 
+            function drawMiniHeart(x, y, size) {
+                ctx.beginPath();
+                const topCurveHeight = size * 0.3;
+                ctx.moveTo(x, y + topCurveHeight);
+                ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.25, x, y + size);
+                ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.25, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+                ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+                ctx.closePath();
+            }
+
             function animateParticles() {
+                ctx.save();
+                ctx.scale(dpr, dpr);
                 ctx.clearRect(0, 0, width, height);
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
-                    p.x += p.vx;
+                    p.x += p.vx + Math.sin(p.pulse * 0.55) * 0.22;
                     p.y += p.vy;
-                    p.pulse += 0.025;
+                    p.pulse += 0.024;
 
-                    if (p.y < -10) {
-                        p.y = height + 10;
+                    if (p.y < -26) {
+                        p.y = height + 26;
                         p.x = Math.random() * width;
                     }
-                    if (p.x < -10) p.x = width + 10;
-                    if (p.x > width + 10) p.x = -10;
+                    if (p.x < -26) p.x = width + 26;
+                    if (p.x > width + 26) p.x = -26;
 
-                    const glowAlpha = Math.max(0.1, Math.min(0.95, p.alpha + Math.sin(p.pulse) * 0.25));
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.pink
-                        ? `rgba(244, 114, 182, ${glowAlpha})`
-                        : `rgba(255, 255, 255, ${glowAlpha * 0.85})`;
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = p.pink ? 'rgba(244, 114, 182, 0.8)' : 'rgba(255, 255, 255, 0.6)';
-                    ctx.fill();
+                    const glowAlpha = Math.max(0.12, Math.min(0.95, p.alpha + Math.sin(p.pulse) * 0.26));
+                    if (p.tone === 'magentaGlow') {
+                        ctx.shadowBlur = p.isHeart ? 16 : 11;
+                        ctx.shadowColor = 'rgba(236, 72, 153, 0.88)';
+                    } else {
+                        ctx.shadowBlur = p.isHeart ? 14 : 9;
+                        ctx.shadowColor = 'rgba(244, 114, 182, 0.85)';
+                    }
+
+                    if (p.isHeart) {
+                        drawMiniHeart(p.x - p.r * 0.5, p.y - p.r * 0.5, p.r);
+                        ctx.fillStyle = p.tone === 'magentaGlow'
+                            ? `rgba(236, 72, 153, ${glowAlpha * 0.82})`
+                            : `rgba(244, 114, 182, ${glowAlpha * 0.8})`;
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.tone === 'magentaGlow'
+                            ? `rgba(244, 114, 182, ${glowAlpha * 0.94})`
+                            : `rgba(249, 168, 212, ${glowAlpha * 0.9})`;
+                        ctx.fill();
+                    }
                 }
+                ctx.restore();
                 requestAnimationFrame(animateParticles);
             }
 
@@ -1081,25 +1118,26 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             if (!container) return;
 
             const shapes = [
-                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-300/75 fill-pink-400/35 drop-shadow-[0_0_8px_rgba(244,114,182,0.5)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
-                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-rose-200/70 fill-none stroke-current" stroke-width="1.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
-                `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-pink-200/75 fill-pink-200/45"><path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.43L12 16.84l-6.2 4.46 2.35-7.43L2 9.4h7.6z"/></svg>`,
-                `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-pink-300/80 fill-current"><path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/></svg>`
+                `<svg viewBox="0 0 24 24" class="w-5 h-5 text-pink-300/85 fill-pink-400/45 drop-shadow-[0_0_10px_rgba(244,114,182,0.65)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-rose-300/80 fill-rose-400/35 drop-shadow-[0_0_8px_rgba(251,113,133,0.55)]"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-200/80 fill-none stroke-current" stroke-width="1.7"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-pink-200/80 fill-pink-200/50"><path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.43L12 16.84l-6.2 4.46 2.35-7.43L2 9.4h7.6z"/></svg>`,
+                `<svg viewBox="0 0 24 24" class="w-4 h-4 text-pink-300/85 fill-current"><path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z"/></svg>`
             ];
 
-            const count = 16;
+            const count = 36;
             let html = '';
             for (let i = 0; i < count; i++) {
-                const leftPct = (i * (100 / count) + (Math.random() * 4 - 2)).toFixed(1);
-                const duration = (15 + Math.random() * 11).toFixed(1);
-                const delay = (-Math.random() * 20).toFixed(1);
-                const driftX = ((Math.random() - 0.5) * 34).toFixed(0);
-                const scale = (0.75 + Math.random() * 0.55).toFixed(2);
-                const maxOp = (0.18 + Math.random() * 0.14).toFixed(2);
-                const startRot = (-12 + Math.random() * 24).toFixed(0);
-                const midRot = (-12 + Math.random() * 24).toFixed(0);
-                const endRot = (-12 + Math.random() * 24).toFixed(0);
-                const svg = shapes[i % shapes.length];
+                const leftPct = (i * (100 / count) + (Math.random() * 3 - 1.5)).toFixed(1);
+                const duration = (13 + Math.random() * 11).toFixed(1);
+                const delay = (-Math.random() * 22).toFixed(1);
+                const driftX = ((Math.random() - 0.5) * 38).toFixed(0);
+                const scale = (0.8 + Math.random() * 0.65).toFixed(2);
+                const maxOp = (0.34 + Math.random() * 0.22).toFixed(2);
+                const startRot = (-14 + Math.random() * 28).toFixed(0);
+                const midRot = (-14 + Math.random() * 28).toFixed(0);
+                const endRot = (-14 + Math.random() * 28).toFixed(0);
+                const svg = i % 3 === 0 ? shapes[0] : shapes[i % shapes.length];
 
                 html += `
                     <div class="farewell-float-item" style="left:${leftPct}%; animation-duration:${duration}s; animation-delay:${delay}s; --drift-x:${driftX}px; --item-scale:${scale}; --max-opacity:${maxOp}; --start-rot:${startRot}deg; --mid-rot:${midRot}deg; --end-rot:${endRot}deg;">
@@ -1110,9 +1148,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             container.innerHTML = html;
         }
 
-        // =========================================================
-        // 4. PANTALLA COMPLETA Y NOTIFICACIONES
-        // =========================================================
+        /* =========================================================
+           NOTIFICACIONES Y PANTALLA COMPLETA
+           ========================================================= */
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             if (!toast) return;
@@ -1125,35 +1163,62 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             }, 2600);
         }
 
+        function isCurrentlyFullscreen() {
+            const fullscreenEl = document.fullscreenElement
+                || document.webkitFullscreenElement
+                || document.mozFullScreenElement
+                || document.msFullscreenElement;
+            const byApi = Boolean(fullscreenEl);
+            const byDisplayMode = typeof window.matchMedia === 'function'
+                && window.matchMedia('(display-mode: fullscreen)').matches;
+            const byViewport = Math.abs(window.innerHeight - screen.height) <= 2
+                && Math.abs(window.innerWidth - screen.width) <= 2;
+            return byApi || byDisplayMode || byViewport;
+        }
+
+        function updateFullscreenButtonVisibility() {
+            const fsControl = document.getElementById('fullscreen-top-control');
+            if (!fsControl) return;
+            if (isCurrentlyFullscreen()) {
+                fsControl.classList.add('hidden');
+            } else {
+                fsControl.classList.remove('hidden');
+            }
+        }
+
         function enterFullscreenMode() {
             const docEl = document.documentElement;
             try {
-                if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                if (!isCurrentlyFullscreen()) {
                     if (docEl.requestFullscreen) {
                         const promise = docEl.requestFullscreen();
-                        if (promise && typeof promise.catch === 'function') {
-                            promise.catch(() => {});
+                        if (promise && typeof promise.then === 'function') {
+                            promise.then(() => updateFullscreenButtonVisibility()).catch(() => updateFullscreenButtonVisibility());
                         }
                     } else if (docEl.webkitRequestFullscreen) {
                         docEl.webkitRequestFullscreen();
                     }
                 }
             } catch (err) {}
+            updateFullscreenButtonVisibility();
+            setTimeout(updateFullscreenButtonVisibility, 120);
         }
 
         function exitFullscreenMode() {
             try {
-                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (isCurrentlyFullscreen()) {
                     if (document.exitFullscreen) {
                         const promise = document.exitFullscreen();
-                        if (promise && typeof promise.catch === 'function') {
-                            promise.catch(() => {});
+                        if (promise && typeof promise.then === 'function') {
+                            promise.then(() => updateFullscreenButtonVisibility()).catch(() => updateFullscreenButtonVisibility());
                         }
                     } else if (document.webkitExitFullscreen) {
                         document.webkitExitFullscreen();
                     }
                 }
             } catch (err) {}
+            updateFullscreenButtonVisibility();
+            setTimeout(updateFullscreenButtonVisibility, 120);
         }
 
         function initJourneyLockGuards() {
@@ -1167,128 +1232,42 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 });
             } catch (e) {}
 
-            window.addEventListener('keydown', (e) => {
-                if (!isJourneyLocked) return;
-                if (
-                    e.key === 'Escape' ||
-                    e.key === 'F11' ||
-                    e.key === 'F5' ||
-                    ((e.ctrlKey || e.metaKey) && ['r', 'R', 'w', 'W', 't', 'T', 'n', 'N', 'l', 'L'].includes(e.key))
-                ) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    enterFullscreenMode();
-                    showToast('Pantalla bloqueada hasta el botón final');
-                }
-            }, true);
-
-            window.addEventListener('beforeunload', (e) => {
-                if (isJourneyLocked) {
-                    e.preventDefault();
-                    e.returnValue = '';
-                    return '';
-                }
-            });
-
             document.addEventListener('fullscreenchange', () => {
-                if (isJourneyLocked && !document.fullscreenElement && currentPage > 1 && currentPage < TOTAL_PAGES) {
+                updateFullscreenButtonVisibility();
+                if (isJourneyLocked && !isCurrentlyFullscreen() && currentPage > 1 && currentPage < TOTAL_PAGES) {
                     enterFullscreenMode();
                 }
             });
 
-            document.addEventListener('visibilitychange', () => {
-                if (isJourneyLocked && !document.hidden && currentPage > 1 && currentPage < TOTAL_PAGES) {
-                    enterFullscreenMode();
-                }
+            document.addEventListener('webkitfullscreenchange', () => {
+                updateFullscreenButtonVisibility();
             });
+
+            window.addEventListener('resize', updateFullscreenButtonVisibility, { passive: true });
         }
 
-        // =========================================================
-        // 5. SECCIÓN 7 RECUERDOS CON VÍDEOS INTEGRADOS (video1.mp4 - video7.mp4)
-        // =========================================================
-        function renderSevenMemoriesWithVideos() {
-            const container = document.getElementById('seven-memories-list');
-            if (!container) return;
-
-            let html = '';
-            for (let i = 0; i < SEVEN_MEMORIES_DATA.length; i++) {
-                const mem = SEVEN_MEMORIES_DATA[i];
-                html += `
-                    <article class="rounded-2xl bg-white/[0.04] border border-pink-400/25 p-4 backdrop-blur-md space-y-3 shadow-[0_6px_22px_rgba(0,0,0,0.45)]">
-                        <div class="flex items-center justify-between gap-2 text-xs text-pink-300 font-semibold">
-                            <span>${mem.title}</span>
-                            <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400/70 shrink-0"></i>
-                        </div>
-                        <p class="font-serif-final italic text-[14.5px] leading-relaxed text-pink-50/90">
-                            ${mem.caption}
-                        </p>
-                        <div class="rounded-xl overflow-hidden bg-black/70 border border-pink-400/20">
-                            <video
-                                id="memory-video-${mem.number}"
-                                src="${mem.videoSrc}"
-                                controls
-                                playsinline
-                                preload="metadata"
-                                onplay="handleMemoryVideoPlay(${mem.number})"
-                                onpause="handleMemoryVideoStopOrPause(${mem.number})"
-                                onended="handleMemoryVideoStopOrPause(${mem.number})"
-                                onerror="handleMemoryVideoError(${mem.number}, '${mem.videoSrc}')"
-                                class="w-full max-h-64 object-contain bg-black block"
-                            >
-                                Tu navegador no soporta la reproducción de vídeo HTML5.
-                            </video>
-                            <p id="memory-video-fallback-${mem.number}" class="hidden px-3 py-2.5 text-xs text-pink-200/85 bg-neutral-950/90 border-t border-pink-400/20 text-center">
-                                El archivo <span class="font-semibold text-pink-300">${mem.videoSrc}</span> aún no está disponible o sigue subiéndose al repositorio.
-                            </p>
-                        </div>
-                    </article>
-                `;
-            }
-            container.innerHTML = html;
-        }
-
-        function pauseAllMemoryVideos() {
-            const videos = document.querySelectorAll('#seven-memories-list video');
-            videos.forEach((vid) => {
-                try {
-                    if (!vid.paused) {
-                        vid.pause();
-                    }
-                } catch (e) {}
-            });
-        }
-
-        function stopVoiceNotePlayback(resetPosition = false) {
-            const voiceAudio = document.getElementById('whatsapp-voice-audio');
-            if (voiceAudio) {
-                try {
-                    voiceAudio.pause();
-                    if (resetPosition) {
-                        voiceAudio.currentTime = 0;
-                    }
-                } catch (e) {}
-            }
-            updateVoicePlayerUI(false);
-        }
-
-        function handleMemoryVideoPlay(memoryNumber) {
-            stopVoiceNotePlayback(false);
-            musicPausedForVoiceNote = false;
-
-            const videos = document.querySelectorAll('#seven-memories-list video');
-            videos.forEach((vid) => {
-                if (vid.id !== `memory-video-${memoryNumber}` && !vid.paused) {
+        /* =========================================================
+           VÍDEOS DE LOS 7 RECUERDOS
+           ========================================================= */
+        function pauseAllMemoryVideos(exceptVideo) {
+            document.querySelectorAll('#seven-memories-list video').forEach((vid) => {
+                if (vid !== exceptVideo && !vid.paused) {
                     try {
                         vid.pause();
                     } catch (e) {}
                 }
             });
+        }
 
-            const audioEl = document.getElementById('bg-music-audio');
-            if (audioEl && !audioEl.paused) {
+        function handleMemoryVideoPlay(activeVideo) {
+            pauseAllMemoryVideos(activeVideo);
+            stopVoiceNotePlayback(false);
+            musicPausedForVoiceNote = false;
+            const bgAudio = document.getElementById('bg-music-audio');
+            if (bgAudio && !bgAudio.paused) {
                 musicPausedForVideo = true;
                 try {
-                    audioEl.pause();
+                    bgAudio.pause();
                 } catch (e) {}
                 updateMusicButtonsUI(false);
             }
@@ -1309,20 +1288,51 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
         function handleMemoryVideoError(memoryNumber, fileName) {
             const fallbackEl = document.getElementById(`memory-video-fallback-${memoryNumber}`);
             if (fallbackEl) {
-                fallbackEl.textContent = `Aún no se puede cargar ${fileName}. Si lo estás subiendo a GitHub, espera a que termine de cargarse en la misma carpeta que index.html.`;
+                fallbackEl.textContent = `Aún no se puede cargar ${fileName}. Asegúrate de subirlo a la misma carpeta que index.html en GitHub.`;
                 fallbackEl.classList.remove('hidden');
             }
         }
 
-        // =========================================================
-        // 6. CUADRÍCULA DE 20 CARTAS Y DETALLE DE CADA CARTA
-        // =========================================================
+        function renderSevenMemoriesWithVideos() {
+            const list = document.getElementById('seven-memories-list');
+            if (!list) return;
+
+            list.innerHTML = SEVEN_MEMORIES_DATA.map((mem) => `
+                <article class="rounded-2xl bg-white/[0.04] border border-pink-400/25 p-4 backdrop-blur-md space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs text-pink-300 font-semibold">
+                        <span>${mem.title}</span>
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400 fill-pink-400/70 shrink-0"></i>
+                    </div>
+                    <p class="font-serif-final italic text-[14.5px] leading-relaxed text-pink-50/90">
+                        ${mem.caption}
+                    </p>
+                    <div class="overflow-hidden rounded-xl border border-pink-400/30 bg-black/70">
+                        <video
+                            src="${mem.videoSrc}"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            class="w-full max-h-[360px] object-contain bg-black"
+                            onplay="handleMemoryVideoPlay(this)"
+                            onpause="handleMemoryVideoStopOrPause()"
+                            onended="handleMemoryVideoStopOrPause()"
+                            onerror="handleMemoryVideoError(${mem.number}, '${mem.videoSrc}')"
+                        ></video>
+                    </div>
+                    <p id="memory-video-fallback-${mem.number}" class="hidden text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/30 rounded-lg px-3 py-2"></p>
+                </article>
+            `).join('');
+        }
+
+        /* =========================================================
+           15 CARTAS INTERACTIVAS
+           ========================================================= */
         function renderLettersGrid() {
             const grid = document.getElementById('letters-grid');
             if (!grid) return;
 
             let html = '';
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < FIFTEEN_LOVE_PHRASES.length; i++) {
                 html += `
                     <button
                         type="button"
@@ -1347,7 +1357,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
         }
 
         function openLetterDetail(index) {
-            if (index < 0 || index >= TWENTY_LOVE_PHRASES.length) return;
+            if (index < 0 || index >= FIFTEEN_LOVE_PHRASES.length) return;
             activeLetterIndex = index;
 
             const badge = document.getElementById('detail-letter-badge');
@@ -1355,7 +1365,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
 
             if (badge) badge.textContent = `Carta #${index + 1}`;
             if (words) {
-                words.textContent = TWENTY_LOVE_PHRASES[index];
+                words.textContent = FIFTEEN_LOVE_PHRASES[index];
                 words.classList.remove('heart-reveal-anim');
                 void words.offsetWidth;
                 words.classList.add('heart-reveal-anim');
@@ -1375,9 +1385,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             if (window.lucide) lucide.createIcons();
         }
 
-        // =========================================================
-        // 7. CORAZONES INTERACTIVOS DE LA PÁGINA 5
-        // =========================================================
+        /* =========================================================
+           CORAZONES INTERACTIVOS
+           ========================================================= */
         function renderHeartsScreen() {
             const heartsList = document.getElementById('hearts-list');
             const bigHeartContainer = document.getElementById('big-heart-container');
@@ -1476,9 +1486,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             if (window.lucide) lucide.createIcons();
         }
 
-        // =========================================================
-        // 8. NAVEGACIÓN ENTRE PANTALLAS Y ESCRITURA PROGRESIVA
-        // =========================================================
+        /* =========================================================
+           EFECTOS DE ESCRITURA MÁQUINA DE ESCRIBIR
+           ========================================================= */
         function startTypewriterSequence() {
             if (typingTimer) {
                 clearTimeout(typingTimer);
@@ -1507,10 +1517,10 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                     const ch = MAIN_LETTER_TEXT.charAt(bodyIdx);
                     if (bodyEl) bodyEl.textContent += ch;
                     bodyIdx++;
-                    let delay = 24;
-                    if (ch === '\n') delay = 140;
-                    else if ('.!?'.includes(ch)) delay = 110;
-                    else if (',;'.includes(ch)) delay = 65;
+                    let delay = 22;
+                    if (ch === '\n') delay = 130;
+                    else if ('.!?'.includes(ch)) delay = 100;
+                    else if (',;'.includes(ch)) delay = 60;
                     typingTimer = setTimeout(typeBodyChar, delay);
                 } else {
                     if (cursorBody) cursorBody.classList.add('hidden');
@@ -1526,7 +1536,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                     const ch = FINAL_HIGHLIGHT_TEXT.charAt(finalIdx);
                     if (finalEl) finalEl.textContent += ch;
                     finalIdx++;
-                    typingTimer = setTimeout(typeFinalPhrase, 42);
+                    typingTimer = setTimeout(typeFinalPhrase, 40);
                 } else {
                     if (cursorFinal) cursorFinal.classList.add('hidden');
                     typingCompleted = true;
@@ -1564,10 +1574,10 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                     const ch = FAREWELL_LETTER_BODY.charAt(idx);
                     if (bodyEl) bodyEl.textContent += ch;
                     idx++;
-                    let delay = 18;
-                    if (ch === '\n') delay = 110;
-                    else if ('.!?'.includes(ch)) delay = 85;
-                    else if (',;'.includes(ch)) delay = 45;
+                    let delay = 16;
+                    if (ch === '\n') delay = 100;
+                    else if ('.!?'.includes(ch)) delay = 75;
+                    else if (',;'.includes(ch)) delay = 40;
                     farewellTypingTimer = setTimeout(typeChar, delay);
                 } else {
                     if (cursorBody) cursorBody.classList.add('hidden');
@@ -1583,7 +1593,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                     const ch = FAREWELL_CLOSING_TEXT.charAt(cIdx);
                     if (closingEl) closingEl.textContent += ch;
                     cIdx++;
-                    farewellTypingTimer = setTimeout(typeClosing, ch === '\n' ? 140 : 34);
+                    farewellTypingTimer = setTimeout(typeClosing, ch === '\n' ? 130 : 32);
                 } else {
                     if (cursorClosing) cursorClosing.classList.add('hidden');
                     if (nextWrapper) nextWrapper.classList.remove('hidden');
@@ -1616,9 +1626,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                     const ch = LAST_PAGE_CLOSING_TEXT.charAt(idx);
                     if (targetEl) targetEl.textContent += ch;
                     idx++;
-                    let delay = 42;
-                    if (',;'.includes(ch)) delay = 110;
-                    else if ('.!?'.includes(ch)) delay = 150;
+                    let delay = 40;
+                    if (',;'.includes(ch)) delay = 100;
+                    else if ('.!?'.includes(ch)) delay = 140;
                     lastPageTypingTimer = setTimeout(typeChar, delay);
                 } else {
                     if (cursorEl) cursorEl.classList.add('hidden');
@@ -1628,9 +1638,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             typeChar();
         }
 
-        // =========================================================
-        // 8B. ANIMACIÓN FINAL DE PARTÍCULAS Y CORAZÓN DE DESPEDIDA
-        // =========================================================
+        /* =========================================================
+           CORAZÓN DE PARTÍCULAS ANIMADO (PÁGINA 7)
+           ========================================================= */
         function stopFinalHeartAnimation() {
             if (finalHeartAnimId) {
                 cancelAnimationFrame(finalHeartAnimId);
@@ -1745,7 +1755,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 const heartScale = Math.min(width, height) / 38.5;
                 const wordPoints = sampleWordTargets(width, height);
 
-                const count = 580;
+                const count = 560;
                 particles = [];
                 for (let i = 0; i < count; i++) {
                     const u = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.06;
@@ -1777,7 +1787,7 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 }
 
                 floatingHearts = [];
-                for (let k = 0; k < 42; k++) {
+                for (let k = 0; k < 40; k++) {
                     floatingHearts.push({
                         x: cx + (Math.random() - 0.5) * width * 0.82,
                         y: Math.random() * height,
@@ -1935,6 +1945,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             render(startTime + 250);
         }
 
+        /* =========================================================
+           NAVEGACIÓN Y MÚSICA DE FONDO
+           ========================================================= */
         function updateUIState() {
             for (let p = 1; p <= TOTAL_PAGES; p++) {
                 const layer = document.getElementById(`page-${p}`);
@@ -1960,6 +1973,12 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             const lettersGridView = document.getElementById('letters-grid-view');
             const letterDetailView = document.getElementById('letter-detail-view');
             if (lettersGridView && letterDetailView) {
+                if (currentPage === 3) {
+                    const lettersGrid = document.getElementById('letters-grid');
+                    if (lettersGrid && lettersGrid.children.length === 0) {
+                        renderLettersGrid();
+                    }
+                }
                 if (currentPage === 3 && activeLetterIndex !== null) {
                     lettersGridView.classList.add('hidden');
                     letterDetailView.classList.remove('hidden');
@@ -1969,9 +1988,23 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 }
             }
 
+            if (currentPage === 4) {
+                const memoriesList = document.getElementById('seven-memories-list');
+                if (memoriesList && memoriesList.children.length === 0) {
+                    renderSevenMemoriesWithVideos();
+                }
+            }
+
             const heartsGridView = document.getElementById('hearts-grid-view');
             const heartDetailView = document.getElementById('heart-detail-view');
             if (heartsGridView && heartDetailView) {
+                if (currentPage === 5) {
+                    const heartsList = document.getElementById('hearts-list');
+                    const bigHeartContainer = document.getElementById('big-heart-container');
+                    if ((heartsList && heartsList.children.length === 0) || (bigHeartContainer && bigHeartContainer.children.length === 0)) {
+                        renderHeartsScreen();
+                    }
+                }
                 if (currentPage === 5 && activeHeartIndex !== null) {
                     heartsGridView.classList.add('hidden');
                     heartDetailView.classList.remove('hidden');
@@ -2246,9 +2279,9 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             });
         }
 
-        // =========================================================
-        // 8C. REPRODUCTOR DE NOTA DE VOZ ESTILO WHATSAPP (PÁGINA 8)
-        // =========================================================
+        /* =========================================================
+           NOTA DE VOZ FINAL EN GITHUB (PÁGINA 8)
+           ========================================================= */
         const WAVEFORM_HEIGHTS = [
             28, 52, 76, 44, 90, 65, 38, 84, 96, 58, 42, 78, 88, 50, 34, 72,
             92, 60, 46, 82, 68, 40, 74, 54, 86, 48, 36, 66, 50, 30
@@ -2307,6 +2340,20 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             }
         }
 
+        function stopVoiceNotePlayback(resetTime = false) {
+            const voiceAudio = document.getElementById('whatsapp-voice-audio');
+            if (!voiceAudio) return;
+            try {
+                if (!voiceAudio.paused) {
+                    voiceAudio.pause();
+                }
+                if (resetTime) {
+                    voiceAudio.currentTime = 0;
+                }
+            } catch (e) {}
+            updateVoicePlayerUI(false);
+        }
+
         function probeVoiceNoteCandidates() {
             const voiceAudio = document.getElementById('whatsapp-voice-audio');
             const statusEl = document.getElementById('voice-status-note');
@@ -2316,6 +2363,8 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             VOICE_NOTE_CANDIDATES.forEach((name) => {
                 urls.push(name);
                 urls.push(`./${name}`);
+                urls.push(encodeURIComponent(name));
+                urls.push(`./${encodeURIComponent(name)}`);
             });
 
             let idx = 0;
@@ -2323,28 +2372,21 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 if (idx >= urls.length) {
                     voiceNoteLoaded = false;
                     if (statusEl) {
-                        statusEl.textContent = 'Sube nota_voz.mp3 (o elige un archivo)';
+                        statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
                     }
                     return;
                 }
-                const candidateUrl = urls[idx++];
-                voiceAudio.src = candidateUrl;
+                voiceAudio.src = urls[idx++];
                 voiceAudio.load();
             }
 
             voiceAudio.addEventListener('loadedmetadata', () => {
                 voiceNoteLoaded = true;
-                const statusNote = document.getElementById('voice-status-note');
-                if (statusNote && statusNote.textContent.startsWith('Sube')) {
-                    statusNote.textContent = 'Nota de voz lista para escuchar';
-                }
                 updateVoicePlayerUI(!voiceAudio.paused);
             });
 
             voiceAudio.addEventListener('error', () => {
-                if (!voiceAudio.dataset.userPicked) {
-                    tryNext();
-                }
+                tryNext();
             });
 
             voiceAudio.addEventListener('timeupdate', () => {
@@ -2395,8 +2437,8 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             }
 
             if (!voiceAudio.getAttribute('src')) {
-                if (statusEl) statusEl.textContent = 'Selecciona un archivo de audio para reproducir';
-                showToast('Sube nota_voz.mp3 o usa "Elegir archivo"');
+                if (statusEl) statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
+                showToast('Sube 16-12-2026 19.51.m4a a tu repositorio de GitHub');
                 return;
             }
 
@@ -2405,8 +2447,8 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
                 p.then(() => {
                     if (statusEl) statusEl.textContent = 'Reproduciendo nota de voz...';
                 }).catch(() => {
-                    if (statusEl) statusEl.textContent = 'Sube nota_voz.mp3 o elige un archivo de voz';
-                    showToast('No se encontró el archivo de nota de voz aún');
+                    if (statusEl) statusEl.textContent = '16-12-2026 19.51.m4a (GitHub)';
+                    showToast('Sube 16-12-2026 19.51.m4a a tu repositorio de GitHub');
                 });
             }
         }
@@ -2422,21 +2464,6 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
             voiceAudio.currentTime = ratio * voiceAudio.duration;
             updateVoicePlayerUI(!voiceAudio.paused);
-        }
-
-        function handleVoiceFileSelected(event) {
-            const file = event && event.target && event.target.files && event.target.files[0];
-            const voiceAudio = document.getElementById('whatsapp-voice-audio');
-            const statusEl = document.getElementById('voice-status-note');
-            if (!file || !voiceAudio) return;
-
-            const objectUrl = URL.createObjectURL(file);
-            voiceAudio.dataset.userPicked = '1';
-            voiceAudio.src = objectUrl;
-            voiceAudio.load();
-            voiceNoteLoaded = true;
-            if (statusEl) statusEl.textContent = file.name;
-            voiceAudio.play().catch(() => {});
         }
 
         function handleStart() {
@@ -2487,7 +2514,6 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
             exitFullscreenMode();
         }
 
-        // Exponer funciones al ámbito global para los atributos onclick
         window.handleStart = handleStart;
         window.handleNext = handleNext;
         window.navigateTo = navigateTo;
@@ -2503,15 +2529,12 @@ CON TODO EL CARIÑO QUE ALGUNA VEZ TUVE PARA TI ❤️.`;
         window.handleMemoryVideoError = handleMemoryVideoError;
         window.toggleVoiceNotePlayback = toggleVoiceNotePlayback;
         window.handleWaveformSeek = handleWaveformSeek;
-        window.handleVoiceFileSelected = handleVoiceFileSelected;
 
-        // =========================================================
-        // 9. INICIALIZACIÓN AL CARGAR LA VENTANA
-        // =========================================================
         window.onload = function () {
             initParticles();
             initFloatingFarewellFigures();
             initJourneyLockGuards();
+            updateFullscreenButtonVisibility();
             initBackgroundMusicGuards();
             renderWhatsAppWaveform();
             probeVoiceNoteCandidates();
